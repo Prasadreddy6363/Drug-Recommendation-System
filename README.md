@@ -2,6 +2,8 @@
 
 DrugGenius is a lightweight symptom organizer that helps people prepare for a conversation with a healthcare professional. It does not require an account or database.
 
+**Live site:** [https://prasadreddy6363.github.io/Drug-Recommendation-System/](https://prasadreddy6363.github.io/Drug-Recommendation-System/)
+
 ## Features
 
 - Search symptoms and browse them by category.
