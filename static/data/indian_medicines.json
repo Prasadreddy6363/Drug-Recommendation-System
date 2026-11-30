@@ -1,0 +1,51 @@
+{
+  "dataset": "India generic medicine references",
+  "version": "1.0",
+  "sources": [
+    {
+      "title": "National List of Essential Medicines (NLEM) 2022",
+      "publisher": "Ministry of Health and Family Welfare, Government of India",
+      "url": "https://cdsco.mohfw.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/reportnlem2022.pdf"
+    },
+    {
+      "title": "STOP Diarrhoea campaign materials",
+      "publisher": "National Health Mission, Government of India",
+      "url": "https://nhm.gov.in/index4.php?lang=1&level=0&lid=834&linkid=530"
+    }
+  ],
+  "medicines": [
+    {
+      "id": "paracetamol",
+      "genericName": "Paracetamol",
+      "catalogSearch": "paracetamol",
+      "category": "Non-opioid analgesic / antipyretic",
+      "referenceUse": "Listed in NLEM under non-opioid analgesics and antipyretics.",
+      "symptomTags": ["fever", "headache", "muscle_aches", "joint_pain", "sore_throat", "back_pain"],
+      "source": "NLEM 2022, Section 2.1",
+      "sourceUrl": "https://cdsco.mohfw.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/reportnlem2022.pdf",
+      "caution": "This reference does not determine whether paracetamol is suitable for a particular person. Check with a clinician or pharmacist; no dose is provided."
+    },
+    {
+      "id": "cetirizine",
+      "genericName": "Cetirizine",
+      "catalogSearch": "cetirizine",
+      "category": "Antihistamine",
+      "referenceUse": "NLEM 2022 mentions cetirizine oral liquid as an antihistamine option.",
+      "symptomTags": ["runny_nose", "sneezing", "itchy_eyes"],
+      "source": "NLEM 2022, antihistamine formulation note",
+      "sourceUrl": "https://cdsco.mohfw.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadPublic_NoticesFiles/reportnlem2022.pdf",
+      "caution": "A symptom match does not establish an allergy or mean this medicine is appropriate. Ask a clinician or pharmacist; no dose is provided."
+    },
+    {
+      "id": "oral-rehydration-salts",
+      "genericName": "Oral Rehydration Salts (ORS)",
+      "catalogSearch": "oral rehydration salts",
+      "category": "Oral rehydration solution",
+      "referenceUse": "The National Health Mission includes ORS in its diarrhoea guidance; prepare and use it according to the packet and official guidance.",
+      "symptomTags": ["diarrhea"],
+      "source": "NLEM 2022, Section 17.6.1; NHM STOP Diarrhoea materials",
+      "sourceUrl": "https://nhm.gov.in/index4.php?lang=1&level=0&lid=834&linkid=530",
+      "caution": "ORS does not identify or treat the cause of diarrhoea. Seek medical care for concerning symptoms or if unsure how to use it."
+    }
+  ]
+}
