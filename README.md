@@ -26,3 +26,9 @@ python app.py
 ```
 
 Open <http://127.0.0.1:5000> in your browser.
+
+## Publish on GitHub Pages
+
+The included GitHub Actions workflow builds and deploys a static copy whenever a commit reaches `main`. The build renders the Flask template, packages the frontend assets, and compresses the medicine catalogue for browser-side search. GitHub Pages cannot run Flask or SQLite, so this hosted copy searches in the browser; local Flask runs continue using SQLite.
+
+For the first deployment, open the repository’s **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**, and push to `main` (or start **Deploy DrugGenius to GitHub Pages** from the Actions tab). The public URL appears in Pages settings and the successful Actions deployment.

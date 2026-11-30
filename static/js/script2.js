@@ -16,6 +16,53 @@ let catalogOffset = 0;
 let catalogTotal = 0;
 let catalogTimer;
 let catalogRequest = 0;
+let staticCatalogPromise;
+
+async function searchCatalog(params) {
+    try {
+        const response = await fetch(`api/medicines?${params.toString()}`);
+        if (response.ok) return await response.json();
+    } catch (error) {
+        // GitHub Pages has no Flask API; fall back to its generated static index.
+    }
+    if (!staticCatalogPromise) {
+        staticCatalogPromise = fetch('static/data/medicine_index.json.gz')
+            .then(response => {
+                if (!response.ok) throw new Error('The static medicine catalogue could not be loaded.');
+                if (!('DecompressionStream' in window)) throw new Error('This browser cannot open the compressed catalogue.');
+                return response.body.pipeThrough(new DecompressionStream('gzip')).getReader();
+            })
+            .then(async reader => {
+                const chunks = [];
+                while (true) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+                    chunks.push(value);
+                }
+                const bytes = new Uint8Array(chunks.reduce((size, chunk) => size + chunk.length, 0));
+                let offset = 0;
+                chunks.forEach(chunk => { bytes.set(chunk, offset); offset += chunk.length; });
+                return JSON.parse(new TextDecoder().decode(bytes));
+            });
+    }
+    const rows = await staticCatalogPromise;
+    const terms = (params.get('q') || '').toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+    const includeDiscontinued = params.get('include_discontinued') === '1';
+    const matches = rows.filter(row => {
+        if (!includeDiscontinued && row[6]) return false;
+        const searchable = `${row[1]} ${row[2]} ${row[5]}`.toLocaleLowerCase();
+        return terms.every(term => searchable.includes(term));
+    });
+    const offset = Number(params.get('offset') || 0);
+    const limit = Number(params.get('limit') || 12);
+    return {
+        total: matches.length,
+        results: matches.slice(offset, offset + limit).map(row => ({
+            id: row[0], name: row[1], manufacturer: row[2], medicine_type: row[3],
+            pack_size: row[4], composition: row[5], is_discontinued: row[6]
+        }))
+    };
+}
 
 function showPage(page) {
     [homepage, recommendationPage].forEach(section => section.classList.add('hidden'));
@@ -48,7 +95,7 @@ loadIndianMedicineDataset();
 
 async function loadIndianMedicineDataset() {
     try {
-        const response = await fetch('/static/data/indian_medicines.json');
+        const response = await fetch('static/data/indian_medicines.json');
         if (!response.ok) throw new Error('Medicine dataset could not be loaded');
         const data = await response.json();
         indianMedicines = Array.isArray(data.medicines) ? data.medicines : [];
@@ -96,7 +143,7 @@ async function searchMedicineCatalog(append = false) {
         medicineCards.replaceChildren();
     }
     const requestId = ++catalogRequest;
-    medicineSearchStatus.textContent = 'Searching catalogue. The first search may take a few seconds while the local index is built.';
+    medicineSearchStatus.textContent = 'Searching catalogue…';
     loadMoreMedicines.classList.add('hidden');
     const params = new URLSearchParams({
         q: query,
@@ -105,10 +152,8 @@ async function searchMedicineCatalog(append = false) {
         include_discontinued: includeDiscontinued.checked ? '1' : '0'
     });
     try {
-        const response = await fetch(`/api/medicines?${params.toString()}`);
-        const data = await response.json();
+        const data = await searchCatalog(params);
         if (requestId !== catalogRequest) return;
-        if (!response.ok) throw new Error(data.error || 'Catalogue search failed.');
         catalogTotal = data.total;
         data.results.forEach(addMedicineCard);
         catalogOffset += data.results.length;
@@ -145,9 +190,7 @@ medicineGuideForm.querySelector('button').addEventListener('click', async () => 
 
     try {
         const params = new URLSearchParams({ q: medicineName, limit: '5' });
-        const response = await fetch(`/api/medicines?${params.toString()}`);
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'Medicine lookup failed.');
+        const data = await searchCatalog(params);
         medicineGuideAnswer.replaceChildren();
 
         const intro = document.createElement('p');

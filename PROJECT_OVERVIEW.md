@@ -52,6 +52,10 @@ python app.py
 
 Open <http://127.0.0.1:5000> in a browser on the same computer and leave the PowerShell window running. The first medicine search can take a few seconds while the local SQLite index is built.
 
+## GitHub Pages hosting
+
+The workflow in `.github/workflows/pages.yml` builds and deploys the static site from `main`. Before the first deployment, select **GitHub Actions** under the repository’s **Settings → Pages → Build and deployment → Source**. A push to `main` starts deployment; the live URL appears in Pages settings and the Actions deployment. `scripts/build_pages.py` renders the Flask homepage and generates a compressed search index from the bundled CSV. On Pages, medicine searches run in the browser because Pages cannot execute Flask or SQLite. Local Flask runs continue to use their SQLite full-text index.
+
 ## Important boundaries
 
 - Symptom selections do not identify a diagnosis or determine which medicine is appropriate.

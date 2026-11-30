@@ -33,6 +33,7 @@
 
 # Locally generated medicine catalogue search index
 /instance/
+/docs/
 
 # Local secrets and Python bytecode
 /secret.py

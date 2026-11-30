@@ -1349,7 +1349,7 @@ html {
 
         
 #homepage {
-    background-image: url("/static/images/back.jpg");
+    background-image: url("../images/back.jpg");
     background-size: cover;           /* Scale the image to cover the entire screen */
     background-repeat: no-repeat;      /* Prevent the image from repeating */
     background-attachment: fixed;      /* Keep the background fixed during scrolling */
@@ -1357,7 +1357,7 @@ html {
 }
 
 #login-page{
-    background-image: url("/static/images/log.jpg");
+    background-image: url("../images/log.jpg");
     background-size: cover;           /* Scale the image to cover the entire screen */
     background-repeat: no-repeat;      /* Prevent the image from repeating */
     background-attachment: fixed;      /* Keep the background fixed during scrolling */
@@ -1365,7 +1365,7 @@ html {
 }
 
 #register-page{
-    background-image: url('/static/images/reg.webp');
+    background-image: url('../images/reg.webp');
     background-size: cover;           /* Scale the image to cover the entire screen */
     background-repeat: no-repeat;      /* Prevent the image from repeating */
     background-attachment: fixed;      /* Keep the background fixed during scrolling */
@@ -1373,7 +1373,7 @@ html {
 }
 
 #recommendation-page{
-    background-image: url('/static/images/drug.jpeg');
+    background-image: url('../images/drug.jpeg');
     background-size: cover;           /* Scale the image to cover the entire screen */
     background-repeat: no-repeat;      /* Prevent the image from repeating */
     background-attachment: fixed;      /* Keep the background fixed during scrolling */
